@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASX Weekly Stock Intelligence Report — 30 March 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --paper: #f8f5ef;
+    --cream: #ede8df;
+    --rule: #c8bfb0;
+    --accent-gold: #b8892a;
+    --accent-gold-light: #d4a843;
+    --buy-strong: #1a6b3c;
+    --buy-strong-bg: #e6f2eb;
+    --buy: #2e7d52;
+    --buy-bg: #eaf4ef;
+    --hold: #6b5d00;
+    --hold-bg: #fdf6d8;
+    --watch: #7a3a00;
+    --watch-bg: #fdeede;
+    --sell: #8b1a1a;
+    --sell-bg: #fbeaea;
+    --up: #1a6b3c;
+    --down: #8b1a1a;
+    --neutral: #555;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 52px;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0 14px;
+    margin-bottom: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .masthead-left {}
+  .pub-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28pt;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .masthead-right {
+    text-align: right;
+    padding-top: 6px;
+    min-width: 170px;
+  }
+  .issue-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    color: #666;
+    line-height: 1.8;
+  }
+  .asx-badge {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    margin-top: 6px;
+  }
+
+  /* ── MARKET PULSE BAR ── */
+  .market-pulse {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 20px;
+    margin: 0 -52px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pulse-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 0.15em;
+    color: var(--accent-gold-light);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pulse-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .pulse-ticker {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    color: #aaa;
+    letter-spacing: 0.06em;
+  }
+  .pulse-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 9pt;
+    font-weight: 500;
+    color: #f0ece4;
+  }
+  .pulse-chg {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+  }
+  .pulse-chg.pos { color: #5ecb8f; }
+  .pulse-chg.neg { color: #f07070; }
+
+  /* ── EDITORIAL INTRO ── */
+  .editorial {
+    border-left: 3px solid var(--accent-gold);
+    padding: 14px 16px;
+    margin: 20px 0 22px;
+    background: var(--cream);
+  }
+  .editorial-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 10pt;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .editorial p {
+    font-size: 8.5pt;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 10px;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 12pt;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .sector-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2px 7px;
+  }
+
+  /* ── STOCK TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+  thead tr {
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  th {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #555;
+    padding: 6px 8px 6px 0;
+    text-align: left;
+    font-weight: 500;
+  }
+  th:last-child { text-align: left; }
+  td {
+    padding: 8px 8px 8px 0;
+    vertical-align: top;
+    border-bottom: 0.5px solid var(--cream);
+  }
+  tr:hover td { background: rgba(184,137,42,0.05); }
+
+  .ticker-cell {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 9pt;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .company-sub {
+    font-size: 7pt;
+    color: #888;
+    margin-top: 1px;
+  }
+  .price-cell {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5pt;
+    white-space: nowrap;
+  }
+  .mom {
+    font-family: 'DM Mono', monospace;
+    font-size: 8pt;
+    white-space: nowrap;
+  }
+  .mom.pos { color: var(--up); }
+  .mom.neg { color: var(--down); }
+  .mom.neu { color: var(--neutral); }
+
+  .bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .vol-bar {
+    width: 36px;
+    height: 4px;
+    background: var(--cream);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .vol-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent-gold);
+  }
+
+  /* Rating badges */
+  .rating {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .r-sb { background: var(--buy-strong-bg); color: var(--buy-strong); }
+  .r-b  { background: var(--buy-bg); color: var(--buy); }
+  .r-h  { background: var(--hold-bg); color: var(--hold); }
+  .r-w  { background: var(--watch-bg); color: var(--watch); }
+  .r-s  { background: var(--sell-bg); color: var(--sell); }
+
+  /* Trend */
+  .trend {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    white-space: nowrap;
+  }
+  .trend.up { color: var(--up); }
+  .trend.down { color: var(--down); }
+  .trend.side { color: var(--neutral); }
+
+  .note-cell {
+    font-size: 8pt;
+    color: #333;
+    line-height: 1.45;
+    max-width: 220px;
+  }
+
+  /* ── RATING LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    border: 0.5px solid var(--rule);
+    background: var(--cream);
+  }
+  .legend-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #777;
+    margin-right: 6px;
+  }
+
+  /* ── SUMMARY STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 0.5px solid var(--rule);
+    margin: 20px 0;
+  }
+  .stat-box {
+    background: var(--paper);
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 18pt;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #777;
+    margin-top: 4px;
+  }
+  .stat-num.green { color: var(--buy-strong); }
+  .stat-num.red { color: var(--sell); }
+  .stat-num.gold { color: var(--accent-gold); }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 7pt;
+    color: #888;
+    line-height: 1.6;
+  }
+  .disclaimer strong { color: #555; }
+
+  /* ── PAGE BREAK ── */
+  .page-break { page-break-before: always; padding-top: 40px; }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 32px 40px; }
+    .market-pulse { margin: 0 -40px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="pub-label">ASX Intelligence Series</div>
+      <h1>Weekly Stock<br>Intelligence Report</h1>
+    </div>
+    <div class="masthead-right">
+      <div class="issue-meta">
+        Issue Date: 30 March 2026<br>
+        Coverage: ASX Large Cap<br>
+        Universe: 20 Stocks<br>
+        Model: Momentum + Vol + Trend
+      </div>
+      <div class="asx-badge">S&P / ASX 200 · LARGE CAP FOCUS</div>
+    </div>
+  </div>
+
+  <!-- MARKET PULSE -->
+  <div class="market-pulse">
+    <div class="pulse-label">Market Pulse</div>
+    <div class="pulse-item">
+      <span class="pulse-ticker">ASX 200</span>
+      <span class="pulse-val">7,841 <span class="pulse-chg neg">▼ 1.4%</span></span>
+    </div>
+    <div class="pulse-item">
+      <span class="pulse-ticker">AUD/USD</span>
+      <span class="pulse-val">0.6284 <span class="pulse-chg neg">▼ 0.3%</span></span>
+    </div>
+    <div class="pulse-item">
+      <span class="pulse-ticker">Iron Ore ($/t)</span>
+      <span class="pulse-val">$98.40 <span class="pulse-chg neg">▼ 2.1%</span></span>
+    </div>
+    <div class="pulse-item">
+      <span class="pulse-ticker">Gold (AUD/oz)</span>
+      <span class="pulse-val">$5,114 <span class="pulse-chg pos">▲ 1.8%</span></span>
+    </div>
+    <div class="pulse-item">
+      <span class="pulse-ticker">RBA Cash Rate</span>
+      <span class="pulse-val">3.85% <span class="pulse-chg neu" style="color:#ccc">— Unchanged</span></span>
+    </div>
+    <div class="pulse-item">
+      <span class="pulse-ticker">10Y Bond</span>
+      <span class="pulse-val">4.31% <span class="pulse-chg neg">▲ 8bp</span></span>
+    </div>
+  </div>
+
+  <!-- EDITORIAL -->
+  <div class="editorial">
+    <div class="editorial-head">Editor's Note — Week of 30 March 2026</div>
+    <p>Australian equities extended their pullback this week as global trade tensions, driven by US tariff escalation and Middle East energy disruptions, weighed on risk sentiment. The ASX 200 is down ~6% from its February high of 8,379. Domestically, the RBA held rates steady at 3.85%, with markets pricing one further cut by mid-year. Resources stocks face headwinds from softer iron ore and a stronger USD, while defensives — healthcare, consumer staples — are showing relative resilience. Financials remain well-supported by net interest margin stability but face scrutiny heading into the May reporting cycle.</p>
+  </div>
+
+  <!-- SUMMARY STATS -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num green">5</div>
+      <div class="stat-lbl">Strong Buy</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--buy)">4</div>
+      <div class="stat-lbl">Buy</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num gold">5</div>
+      <div class="stat-lbl">Hold</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--watch)">4</div>
+      <div class="stat-lbl">Watch</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num red">2</div>
+      <div class="stat-lbl">Sell</div>
+    </div>
+  </div>
+
+  <!-- ── SECTOR: FINANCIALS ── -->
+  <div class="section-head">
+    <h2>Financials</h2>
+    <div class="section-rule"></div>
+    <div class="sector-tag">Banks &amp; Insurance</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:100px">Ticker</th>
+        <th style="width:58px">Price</th>
+        <th style="width:54px">1M Mom</th>
+        <th style="width:54px">3M Mom</th>
+        <th style="width:54px">6M Mom</th>
+        <th style="width:60px">Vol (Ann.)</th>
+        <th style="width:70px">Trend</th>
+        <th style="width:80px">Rating</th>
+        <th>Analyst Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ticker-cell">CBA<div class="company-sub">Commonwealth Bank</div></td>
+        <td class="price-cell">$158.20</td>
+        <td class="mom neg">–4.2%</td>
+        <td class="mom neg">–6.1%</td>
+        <td class="mom pos">+3.8%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:40%"></div></div><span class="mom neu">18.4%</span></div></td>
+        <td class="trend side">◼ Sideways</td>
+        <td><span class="rating r-h">Hold</span></td>
+        <td class="note-cell">Premium valuation remains stretched at ~22x earnings. NIM resilience into rate cycle supports the dividend, but limited upside at current levels. Await a pullback toward $145–148 before adding.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">NAB<div class="company-sub">Natl. Australia Bank</div></td>
+        <td class="price-cell">$37.85</td>
+        <td class="mom neg">–5.8%</td>
+        <td class="mom neg">–9.4%</td>
+        <td class="mom neg">–4.2%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:52%"></div></div><span class="mom neu">22.1%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-b">Buy</span></td>
+        <td class="note-cell">Business banking franchise is underappreciated. Pullback creates an attractive entry at ~11.5x forward PE with a 5.8% fully franked yield. SME credit quality bears watching.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">WBC<div class="company-sub">Westpac Banking</div></td>
+        <td class="price-cell">$32.10</td>
+        <td class="mom neg">–6.3%</td>
+        <td class="mom neg">–10.7%</td>
+        <td class="mom neg">–5.9%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:48%"></div></div><span class="mom neu">21.4%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-b">Buy</span></td>
+        <td class="note-cell">Turnaround execution is improving after years of underperformance. Discount to major-bank peers looks overdone; cost-out program tracking ahead of guidance. Yield of 6.1% ff is attractive.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">ANZ<div class="company-sub">ANZ Group</div></td>
+        <td class="price-cell">$28.45</td>
+        <td class="mom neg">–4.9%</td>
+        <td class="mom neg">–8.3%</td>
+        <td class="mom neg">–3.1%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:44%"></div></div><span class="mom neu">19.8%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-h">Hold</span></td>
+        <td class="note-cell">Suncorp integration adds complexity and execution risk in the near term. Asia exposure provides diversification but weighs on sentiment. Hold pending clearer integration milestones in H2 FY26.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── SECTOR: RESOURCES ── -->
+  <div class="section-head">
+    <h2>Resources</h2>
+    <div class="section-rule"></div>
+    <div class="sector-tag">Mining &amp; Metals</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:100px">Ticker</th>
+        <th style="width:58px">Price</th>
+        <th style="width:54px">1M Mom</th>
+        <th style="width:54px">3M Mom</th>
+        <th style="width:54px">6M Mom</th>
+        <th style="width:60px">Vol (Ann.)</th>
+        <th style="width:70px">Trend</th>
+        <th style="width:80px">Rating</th>
+        <th>Analyst Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ticker-cell">BHP<div class="company-sub">BHP Group</div></td>
+        <td class="price-cell">$38.60</td>
+        <td class="mom neg">–7.4%</td>
+        <td class="mom neg">–14.2%</td>
+        <td class="mom neg">–11.3%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:62%"></div></div><span class="mom neu">28.6%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-sb">Strong Buy</span></td>
+        <td class="note-cell">Iron ore softness is well-priced in at current levels. Copper optionality through Escondida and OZ Minerals is the long thesis. Balance sheet is robust; 6.2% yield provides a floor. Best-in-class for diversified resource exposure.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">RIO<div class="company-sub">Rio Tinto</div></td>
+        <td class="price-cell">$110.40</td>
+        <td class="mom neg">–8.1%</td>
+        <td class="mom neg">–15.6%</td>
+        <td class="mom neg">–9.8%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:58%"></div></div><span class="mom neu">26.9%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-sb">Strong Buy</span></td>
+        <td class="note-cell">Simandou iron ore project is a multi-year catalyst — market is not pricing it adequately. Aluminium and lithium exposure diversify away from pure-play iron ore risk. Trading at 8.2x EV/EBITDA, below long-run average.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">FMG<div class="company-sub">Fortescue Ltd</div></td>
+        <td class="price-cell">$14.85</td>
+        <td class="mom neg">–11.3%</td>
+        <td class="mom neg">–22.4%</td>
+        <td class="mom neg">–31.5%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:82%"></div></div><span class="mom neg">41.2%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-w">Watch</span></td>
+        <td class="note-cell">Green energy capex (FFI) continues to consume significant cash with uncertain returns. High iron ore price sensitivity and low-grade ore discount are structural negatives. Elevated volatility warrants caution; watch $14 support.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">S32<div class="company-sub">South32</div></td>
+        <td class="price-cell">$3.42</td>
+        <td class="mom neg">–5.2%</td>
+        <td class="mom neg">–11.8%</td>
+        <td class="mom neg">–8.4%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:55%"></div></div><span class="mom neu">24.8%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-b">Buy</span></td>
+        <td class="note-cell">Diversified base metals exposure (manganese, alumina, zinc) provides resilience vs pure iron ore plays. Hermosa zinc project in Arizona is a high-quality growth option. Valuation appealing at 1.1x book.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 2 -->
+  <div class="page-break">
+
+  <!-- ── SECTOR: HEALTHCARE ── -->
+  <div class="section-head">
+    <h2>Healthcare</h2>
+    <div class="section-rule"></div>
+    <div class="sector-tag">Biotech &amp; Med-Tech</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:100px">Ticker</th>
+        <th style="width:58px">Price</th>
+        <th style="width:54px">1M Mom</th>
+        <th style="width:54px">3M Mom</th>
+        <th style="width:54px">6M Mom</th>
+        <th style="width:60px">Vol (Ann.)</th>
+        <th style="width:70px">Trend</th>
+        <th style="width:80px">Rating</th>
+        <th>Analyst Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ticker-cell">CSL<div class="company-sub">CSL Limited</div></td>
+        <td class="price-cell">$278.50</td>
+        <td class="mom pos">+1.8%</td>
+        <td class="mom pos">+4.2%</td>
+        <td class="mom neg">–3.1%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:30%"></div></div><span class="mom neu">14.2%</span></div></td>
+        <td class="trend side">◼ Sideways</td>
+        <td><span class="rating r-sb">Strong Buy</span></td>
+        <td class="note-cell">World-class plasma-derived therapies franchise with structural global demand. Behring integration synergies tracking above initial guidance. Near-term USD headwind from AUD strength is temporary. A core portfolio holding at any pullback.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">RMD<div class="company-sub">ResMed Inc</div></td>
+        <td class="price-cell">$38.45</td>
+        <td class="mom pos">+3.1%</td>
+        <td class="mom pos">+7.8%</td>
+        <td class="mom pos">+12.4%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:28%"></div></div><span class="mom neu">13.8%</span></div></td>
+        <td class="trend up">▲ Uptrend</td>
+        <td><span class="rating r-sb">Strong Buy</span></td>
+        <td class="note-cell">GLP-1 sleep apnea fears have been substantially de-risked — device demand recovering strongly. Software subscriptions (AirView, Brightree) are growing at 20%+ and are highly recurring. Best momentum name in ASX healthcare.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">COH<div class="company-sub">Cochlear</div></td>
+        <td class="price-cell">$294.80</td>
+        <td class="mom neg">–2.4%</td>
+        <td class="mom pos">+1.1%</td>
+        <td class="mom neg">–5.2%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:25%"></div></div><span class="mom neu">12.6%</span></div></td>
+        <td class="trend side">◼ Sideways</td>
+        <td><span class="rating r-h">Hold</span></td>
+        <td class="note-cell">Premium-quality business in cochlear implants with a captive upgrade cycle. Near-term growth is being weighed by hospital procedure backlogs in key US and European markets. Hold at current valuation; accumulate below $275.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── SECTOR: ENERGY ── -->
+  <div class="section-head">
+    <h2>Energy</h2>
+    <div class="section-rule"></div>
+    <div class="sector-tag">Oil · Gas · Renewables</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:100px">Ticker</th>
+        <th style="width:58px">Price</th>
+        <th style="width:54px">1M Mom</th>
+        <th style="width:54px">3M Mom</th>
+        <th style="width:54px">6M Mom</th>
+        <th style="width:60px">Vol (Ann.)</th>
+        <th style="width:70px">Trend</th>
+        <th style="width:80px">Rating</th>
+        <th>Analyst Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ticker-cell">WDS<div class="company-sub">Woodside Energy</div></td>
+        <td class="price-cell">$22.80</td>
+        <td class="mom neg">–3.8%</td>
+        <td class="mom neg">–9.2%</td>
+        <td class="mom neg">–16.4%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:50%"></div></div><span class="mom neu">22.8%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-w">Watch</span></td>
+        <td class="note-cell">LNG demand from Asia remains structurally positive but Middle East tension introduces near-term supply disruption risk. Scarborough/Pluto T2 capex remains elevated. Yield support (~9%) at current levels but sentiment is poor.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">STO<div class="company-sub">Santos Limited</div></td>
+        <td class="price-cell">$6.48</td>
+        <td class="mom neg">–4.5%</td>
+        <td class="mom neg">–12.7%</td>
+        <td class="mom neg">–18.2%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:56%"></div></div><span class="mom neu">25.4%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-w">Watch</span></td>
+        <td class="note-cell">PNG LNG operational issues and Barossa project delays continue to weigh. Looks cheap on asset value but execution risk is high. Would look more constructive on a sustained oil price recovery above $80 WTI.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">ORG<div class="company-sub">Origin Energy</div></td>
+        <td class="price-cell">$9.82</td>
+        <td class="mom pos">+2.1%</td>
+        <td class="mom pos">+5.4%</td>
+        <td class="mom pos">+8.9%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:32%"></div></div><span class="mom neu">15.2%</span></div></td>
+        <td class="trend up">▲ Uptrend</td>
+        <td><span class="rating r-b">Buy</span></td>
+        <td class="note-cell">Octopus Energy stake is significantly undervalued on the balance sheet — this alone could add ~$2/share if crystallised. APLNG cash generation is funding an attractive capital return program. Energy transition positioning is improving.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── SECTOR: CONSUMER & RETAIL ── -->
+  <div class="section-head">
+    <h2>Consumer &amp; Retail</h2>
+    <div class="section-rule"></div>
+    <div class="sector-tag">Staples &amp; Discretionary</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:100px">Ticker</th>
+        <th style="width:58px">Price</th>
+        <th style="width:54px">1M Mom</th>
+        <th style="width:54px">3M Mom</th>
+        <th style="width:54px">6M Mom</th>
+        <th style="width:60px">Vol (Ann.)</th>
+        <th style="width:70px">Trend</th>
+        <th style="width:80px">Rating</th>
+        <th>Analyst Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ticker-cell">WES<div class="company-sub">Wesfarmers</div></td>
+        <td class="price-cell">$74.20</td>
+        <td class="mom neg">–1.4%</td>
+        <td class="mom pos">+2.8%</td>
+        <td class="mom pos">+9.2%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:22%"></div></div><span class="mom neu">11.4%</span></div></td>
+        <td class="trend up">▲ Uptrend</td>
+        <td><span class="rating r-h">Hold</span></td>
+        <td class="note-cell">Bunnings continues to deliver best-in-class retail execution. KCGM lithium chemical operations add a structural growth layer. Valuation is full (~30x PE), warranting patience for a better entry. Ideal buy-and-hold on any 5%+ pullback.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">WOW<div class="company-sub">Woolworths Group</div></td>
+        <td class="price-cell">$28.15</td>
+        <td class="mom neg">–5.8%</td>
+        <td class="mom neg">–14.3%</td>
+        <td class="mom neg">–19.4%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:45%"></div></div><span class="mom neu">20.6%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-s">Sell</span></td>
+        <td class="note-cell">ACCC pricing scrutiny and persistent reputational damage from the cost-of-living debate are structural headwinds. Big W drag continues. Market share loss to Coles and Aldi is accelerating. Difficult to own here without a clear catalyst.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">COL<div class="company-sub">Coles Group</div></td>
+        <td class="price-cell">$19.40</td>
+        <td class="mom pos">+1.2%</td>
+        <td class="mom pos">+3.6%</td>
+        <td class="mom pos">+5.8%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:20%"></div></div><span class="mom neu">10.8%</span></div></td>
+        <td class="trend up">▲ Uptrend</td>
+        <td><span class="rating r-sb">Strong Buy</span></td>
+        <td class="note-cell">Benefiting directly from Woolworths' market share woes. Smarter loyalty program and Ocado automated fulfilment centres driving operational efficiency. Defensive compounder with a well-covered 4.2% ff yield. Standout relative performer in the sector.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── SECTOR: TECH & INDUSTRIALS ── -->
+  <div class="section-head">
+    <h2>Technology &amp; Industrials</h2>
+    <div class="section-rule"></div>
+    <div class="sector-tag">Software · Infrastructure · Conglomerates</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:100px">Ticker</th>
+        <th style="width:58px">Price</th>
+        <th style="width:54px">1M Mom</th>
+        <th style="width:54px">3M Mom</th>
+        <th style="width:54px">6M Mom</th>
+        <th style="width:60px">Vol (Ann.)</th>
+        <th style="width:70px">Trend</th>
+        <th style="width:80px">Rating</th>
+        <th>Analyst Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ticker-cell">XRO<div class="company-sub">Xero Limited</div></td>
+        <td class="price-cell">$142.80</td>
+        <td class="mom neg">–6.2%</td>
+        <td class="mom neg">–11.4%</td>
+        <td class="mom pos">+4.1%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:68%"></div></div><span class="mom neu">32.1%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-sb">Strong Buy</span></td>
+        <td class="note-cell">Near-term pullback is a macro-driven multiple compression story, not a business deterioration story. ARR growth and subscriber momentum remain strong in ANZ, UK and NA. AI-native accounting features are a compelling product differentiator heading into FY27.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">WTC<div class="company-sub">WiseTech Global</div></td>
+        <td class="price-cell">$68.40</td>
+        <td class="mom neg">–8.4%</td>
+        <td class="mom neg">–18.6%</td>
+        <td class="mom neg">–22.8%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:76%"></div></div><span class="mom neu">36.4%</span></div></td>
+        <td class="trend down">▼ Downtrend</td>
+        <td><span class="rating r-h">Hold</span></td>
+        <td class="note-cell">CargoWise is a genuinely durable global logistics platform but governance concerns from 2025 are not fully resolved. Refreshed board and new CEO are positives. Hold and monitor H2 FY26 delivery targets before upgrading.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">MP1<div class="company-sub">Megaport</div></td>
+        <td class="price-cell">$7.85</td>
+        <td class="mom pos">+4.8%</td>
+        <td class="mom pos">+9.3%</td>
+        <td class="mom neg">–3.2%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:72%"></div></div><span class="mom neu">34.8%</span></div></td>
+        <td class="trend up">▲ Uptrend</td>
+        <td><span class="rating r-b">Buy</span></td>
+        <td class="note-cell">Network-as-a-service platform is well-positioned as AI infrastructure demand drives multi-cloud interconnect growth. The path to sustained EBITDA profitability is clearer than it was 12 months ago. Higher risk but asymmetric upside.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">TLS<div class="company-sub">Telstra Group</div></td>
+        <td class="price-cell">$4.12</td>
+        <td class="mom neg">–1.8%</td>
+        <td class="mom neg">–2.4%</td>
+        <td class="mom neg">–1.1%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:18%"></div></div><span class="mom neu">9.4%</span></div></td>
+        <td class="trend side">◼ Sideways</td>
+        <td><span class="rating r-h">Hold</span></td>
+        <td class="note-cell">Reliable income play with a 4.8% ff yield underpinned by InfraCo fixed-line assets. Limited growth upside as mobile market matures. Defensive in volatile markets but not a compounder. Suits income-focused mandates.</td>
+      </tr>
+      <tr>
+        <td class="ticker-cell">QAN<div class="company-sub">Qantas Airways</div></td>
+        <td class="price-cell">$8.62</td>
+        <td class="mom neg">–3.6%</td>
+        <td class="mom neg">–7.1%</td>
+        <td class="mom pos">+14.2%</td>
+        <td><div class="bar-wrap"><div class="vol-bar"><div class="vol-fill" style="width:58%"></div></div><span class="mom neu">27.2%</span></div></td>
+        <td class="trend side">◼ Sideways</td>
+        <td><span class="rating r-s">Sell</span></td>
+        <td class="note-cell">Reputational rehabilitation ongoing but elevated fuel costs and geopolitical uncertainty dent near-term earnings confidence. Project Sunrise fleet capex cycle intensifies. Valuation looks stretched relative to free cash flow outlook for FY26–27.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <span class="legend-label">Ratings Key:</span>
+    <span class="rating r-sb">Strong Buy</span>
+    <span class="rating r-b">Buy</span>
+    <span class="rating r-h">Hold</span>
+    <span class="rating r-w">Watch</span>
+    <span class="rating r-s">Sell</span>
+    &nbsp;&nbsp;
+    <span class="legend-label" style="margin-left:8px">Momentum:</span>
+    <span class="mom pos">▲ Positive</span>
+    <span class="mom neg">▼ Negative</span>
+    <span class="mom neu">◼ Neutral</span>
+    &nbsp;&nbsp;
+    <span class="legend-label" style="margin-left:8px">Vol bar:</span>
+    <span style="font-size:7.5pt;color:#555">Relative annualised volatility (higher = wider bar)</span>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <strong>Disclaimer &amp; Methodology:</strong> This report is generated using a quantitative model that incorporates 1-month, 3-month and 6-month price momentum signals, annualised volatility, and trend classification. Analyst notes reflect model outputs and publicly available market commentary. Prices and data are indicative as at market close 28 March 2026. <strong>This report is for informational and educational purposes only. It does not constitute financial advice, a recommendation to buy or sell any security, or an offer of any kind.</strong> Past performance is not indicative of future results. Always consult a licensed financial adviser before making investment decisions. No part of this report may be reproduced without permission.
+  </div>
+
+</div><!-- end page-break div -->
+</div><!-- end page -->
+</body>
+</html>
